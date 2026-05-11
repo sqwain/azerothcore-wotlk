@@ -207,7 +207,8 @@ bool MySQLConnection::Execute(PreparedStatementBase* stmt)
     uint32 index = stmt->GetIndex();
 
     MySQLPreparedStatement* m_mStmt = GetPreparedStatement(index);
-    ASSERT(m_mStmt); // Can only be null if preparation failed, server side error or bad query
+    if (!m_mStmt) // Can only be null if preparation failed, server side error or bad query
+        return false;
 
     m_mStmt->BindParameters(stmt);
 
@@ -258,7 +259,8 @@ bool MySQLConnection::_Query(PreparedStatementBase* stmt, MySQLPreparedStatement
     uint32 index = stmt->GetIndex();
 
     MySQLPreparedStatement* m_mStmt = GetPreparedStatement(index);
-    ASSERT(m_mStmt);            // Can only be null if preparation failed, server side error or bad query
+    if (!m_mStmt)               // Can only be null if preparation failed, server side error or bad query
+        return false;
 
     m_mStmt->BindParameters(stmt);
     *mysqlStmt = m_mStmt;

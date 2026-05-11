@@ -32,20 +32,23 @@ PreparedStatementBase::~PreparedStatementBase() { }
 template<typename T>
 Acore::Types::is_non_string_view_v<T> PreparedStatementBase::SetValidData(const uint8 index, T const& value)
 {
-    ASSERT(index < statement_data.size());
+    if (index >= statement_data.size())
+        return;
     statement_data[index].data.emplace<T>(value);
 }
 
 // Non template functions
 void PreparedStatementBase::SetValidData(const uint8 index)
 {
-    ASSERT(index < statement_data.size());
+    if (index >= statement_data.size())
+        return;
     statement_data[index].data.emplace<std::nullptr_t>(nullptr);
 }
 
 void PreparedStatementBase::SetValidData(const uint8 index, std::string_view value)
 {
-    ASSERT(index < statement_data.size());
+    if (index >= statement_data.size())
+        return;
     statement_data[index].data.emplace<std::string>(value);
 }
 

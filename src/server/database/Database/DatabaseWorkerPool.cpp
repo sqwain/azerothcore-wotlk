@@ -386,6 +386,11 @@ void DatabaseWorkerPool<T>::KeepAlive()
 */
 bool DatabaseIncompatibleVersion(std::string const mysqlVersion)
 {
+    // MariaDB compatibility: skip version check for MariaDB servers
+    if (mysqlVersion.find("MariaDB") != std::string::npos)
+    {
+        return false;
+    }
     // anon func to turn a version string into an array of uint8
     // "1.2.3" => [1, 2, 3]
     auto parse = [](std::string const& input)
