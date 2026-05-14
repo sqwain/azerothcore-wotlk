@@ -21,7 +21,7 @@
 void CharacterDatabaseConnection::DoPrepareStatements()
 {
     if (!m_reconnecting)
-        m_stmts.resize(MAX_CHARACTERDATABASE_STATEMENTS + 50); // +50 for Playerbots compat statements
+        m_stmts.resize(MAX_CHARACTERDATABASE_STATEMENTS + 100); // +50 for Playerbots compat statements
 
     PrepareStatement(CHAR_DEL_QUEST_POOL_SAVE, "DELETE FROM pool_quest_save WHERE pool_id = ?", CONNECTION_ASYNC);
     PrepareStatement(CHAR_INS_QUEST_POOL_SAVE, "INSERT INTO pool_quest_save (pool_id, quest_id) VALUES (?, ?)", CONNECTION_ASYNC);
